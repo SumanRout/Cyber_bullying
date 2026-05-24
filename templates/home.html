@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Bullying Detector</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; margin-top: 50px; }
+        textarea { width: 300px; height: 100px; padding: 10px; }
+        .result { margin-top: 20px; font-weight: bold; font-size: 1.2em; }
+        .bullying { color: red; }
+        .safe { color: green; }
+        button { padding: 10px 20px; cursor: pointer; margin: 5px; }
+    </style>
+</head>
+<body>
+    <h2>Bullying Detection System</h2>
+    <form method="POST">
+        <textarea name="user_text" placeholder="Enter text here...">{{ user_input }}</textarea><br>
+        
+        <button type="submit" name="check">Check</button>
+        <button type="submit" name="clear">Clear Text</button>
+    </form>
+
+    {% if result %}
+        <div class="result">
+            Result: 
+            <span class="{{ 'bullying' if result == 'Bullying' else 'safe' }}">
+                {{ result }}
+            </span>
+        </div>
+    {% endif %}
+</body>
+</html>
